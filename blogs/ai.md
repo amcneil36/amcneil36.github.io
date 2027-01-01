@@ -16,12 +16,12 @@ When you call an LLM API, a tokenizer converts your text into tokens. The tokeni
 
 For example, OpenAI's cl100k_base tokenizer (used by GPT-4) converts "I love programming!" into:
 
-| Token | Token ID |
+|Token|Token ID|
 |---|---|
-| `I` | 40 |
-| ` love` | 3021 |
-| ` programming` | 15840 |
-| `!` | 0 |
+|`I`|40|
+|`love`|3021|
+|`programming`|15840|
+|`!`|0|
 
 Notice that the space before a word is usually part of the token.
 
