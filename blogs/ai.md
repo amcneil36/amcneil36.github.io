@@ -1,4 +1,4 @@
-# LLMs and AI Agents: A Practical Guide
+# Ideas for improving productivity with AI
 
 ---
 
