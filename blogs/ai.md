@@ -281,10 +281,9 @@ Another way to give AI context as needed is with skills. Skills use the same "wh
 
 Each row in the routing table could be replaced with a skill. A skill's instructions can reference other skills or even a routing table. Be careful with a skill referencing another skill, though: depending on the agent and setup, someone's agent may not be able to find the skill that yours references.
 
-The token cost is about the same for both approaches, but there are real differences:
+The token cost is about the same for both approaches.
 
-- **Skills** can be run directly by typing a command, can bundle scripts and reference files, and can be packaged and shared with others. Support varies by tool.
-- **A routing table** is plain Markdown, so it works with any agent that can read files. All the routing is in one place, which makes it easy to review. 
+Another option is to have a custom agent for what would be a row in a table or a skill. The agent basically has the same content as what the skill would have: a name, description, and instructions. But the difference here is the main agent will invoke your subagent and the subagent will do the work as opposed to a skill where the main agent is going to do the work. So use the subagent for noisy work where you don't want the work to pollute the context in the main agent with a bunch of tokens. The custom agent can also be pinned to a particular model, for example, a cheap model if it's mostly busy work that doesn't require much reasoning.
 
 **Individual and team preferences:** put individual preferences in your preferences file, put team preferences in a separate shared file, and have yours point to it.
 
