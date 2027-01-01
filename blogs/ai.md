@@ -1,4 +1,4 @@
-# Ideas for improving productivity with AI
+# Helpful information to know when using AI
 
 ---
 
