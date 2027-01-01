@@ -248,12 +248,7 @@ As explained earlier, you can put helpful context in your preferences to give AI
 
 It's tempting to put everything you might ever need into one long preferences file. But that adds a lot of tokens to every call, and most of it won't be relevant to any given task.
 
-You want to distinguish between material read at every session start and material read only when needed. The more likely some context is to apply to every task, the more it belongs at startup. The larger it is, the more it belongs in as-needed context:
-
-| | Needed for most tasks | Needed occasionally |
-|---|---|---|
-| **Small** | Put it in your preferences | Read as needed (or put it in preferences if it's tiny) |
-| **Large** | Put a short summary in your preferences and link to the rest | Read as needed |
+You want to distinguish between material read at every session start and material read only when needed. The more likely some context is to apply to every task, the more it belongs at startup. The larger it is, the more it belongs in as-needed context.
 
 Anything in your preferences file is read at startup. How do you get other context read only when needed?
 
