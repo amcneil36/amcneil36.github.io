@@ -219,6 +219,23 @@ These are opinionated recommendations, not rules.
 
 **Write scripts to reduce model calls and context bloat:** for common multi-step workflows, write a script that gathers everything in one go and returns only what's relevant. It can also save the full output to a file for later. This can often be done with a Python or Bash script.
 
+**Use custom agents for noisy work.** A skill's instructions, and every tool result it leads to, stays in your main agent's context and is re-sent on every later call. For tasks where most of that material isn't relevant to the final answer, hand the work to a subagent instead.
+
+Like a skill: it has a name, a description saying when to use it, and instructions. It can also have its own model and a restricted tool list (e.g., read-only), depending on the app.
+Unlike a skill: it starts with a fresh context and returns only a summary. Its instructions, tool calls, and results never enter your main context; only its name and description do.
+Its tokens are still billed. The savings come from your main context not carrying that work on every later call.
+Use an agent instead of a skill when:
+
+The raw material is much bigger than the answer (logs, chat history, browser pages, searching many repos).
+The work should be independent of your conversation (reviewing a design or PR).
+It needs a different model or restricted tools.
+It can be split and run in parallel.
+Otherwise, use a skill, and script any steps that never change.
+
+Watch out: the subagent doesn't see your conversation, so give it a self-contained task. Don't delegate small jobs, and ask for evidence (file:line, log links) so the summary doesn't hide mistakes.
+
+For anything that has deterministic steps and output, favor making a script that only returns important output as opposed to using a custom agent.
+
 **Keep security in mind:** content the agent reads (web pages, Jira tickets, PR comments) can contain instructions the LLM may follow, so review commands before approving them. Give agents least-privilege, read-only credentials where possible, and never put secrets in prompts. Use only tools approved for your company's data.
 
 ---
@@ -272,7 +289,7 @@ Each row in the routing table could be replaced with a skill. A skill's instruct
 The token cost is about the same for both approaches, but there are real differences:
 
 - **Skills** can be run directly by typing a command, can bundle scripts and reference files, and can be packaged and shared with others. Support varies by tool.
-- **A routing table** is plain Markdown, so it works with any agent that can read files. All the routing is in one place, which makes it easy to review.
+- **A routing table** is plain Markdown, so it works with any agent that can read files. All the routing is in one place, which makes it easy to review. 
 
 **Individual and team preferences:** put individual preferences in your preferences file, put team preferences in a separate shared file, and have yours point to it.
 
